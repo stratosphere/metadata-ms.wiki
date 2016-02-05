@@ -1,4 +1,4 @@
-## An Overview on the underlying Notebook-System
+## An Overview of the underlying Notebook-System
 
 
 ### Jupyter
