@@ -25,26 +25,30 @@ Finally, call to start server on localhost:8888:
 
 From there you can select `Toree` from `New` to create a new Spark notebook. By default, this is a Scala notebook.
 
-**Opinion**: Straight forward to install for Python. Additional languages require some other kernels, making it a bit more complex. Using *Toree* for Spark seems fairly easy, further testing is required for better insight. Jupyter has the bigget user base by far, which is is big plus.  
+### Opinion
+Straight forward to install for Python. Additional languages require some other kernels, making it a bit more complex. Using *Toree* for Spark seems fairly easy, further testing is required for better insight. Jupyter has the bigget user base by far, which is is big plus.  
  
 ## Spark-Notebook
 [Spark Notebook][spark-notebook] is a notebook developed for Spark. It's main usage is with Scala, other languages (Python, R, ...) are following.
+
+### Installation
 The easiest way to install this notebook is to got to the [website][spark-notebook-download], configure the required version and download it. Then run the following commands:
  
     tar -xzf spark-notebook-<CONFIG>.tar.gz spark-notebook
     cd spark-notebook  # Required for relative conf paths in application
     bin/spark-notebook  # This starts the notebook on localhost:9000
     
-All configuration is done in `spark-notebook/conf`
-**Opinion**: This seems to be the easiest to install. It comes with out of the box Spark/Hadoop/Hive/Parquet/... as well as Cluster support. It is well maintained and in active development. Spark-Notebook seems to be the best fit for this use case, as it addresses our need excatly. (This however, could be a problem in the future if the need changes.)
+All configuration is done in `spark-notebook/conf`.
+
+### Opinion
+This seems to be the easiest to install. It comes with out of the box Spark/Hadoop/Hive/Parquet/... as well as Cluster support. It is well maintained and in active development. Spark-Notebook seems to be the best fit for this use case, as it addresses our need excatly. (This however, could be a problem in the future if the need changes.)
 
 ## Zeppelin
 view running instance
 
 
-**Opinion**: ?
-
-
+### Opinion
+?
 
 
 [jupyter]: http://jupyter.org/
