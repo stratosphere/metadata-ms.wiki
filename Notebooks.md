@@ -7,7 +7,8 @@
 ### Installation
 Jupyter is installed via `pip`. To install, run the following [commands][jupyter-install]:
 
-    sudo apt-get install build-essential python3-dev  # May be required for underlying C code 
+    # May be required for underlying C code
+    sudo apt-get install build-essential python3-dev   
     pip3 install jupyter
 
 This leaves you with a Python version, to get Scala you need to integrate [jupyter-scala][jupyter-scala].
@@ -18,7 +19,7 @@ Call to start server on localhost:
 
     jupyter notebook 
 
-From there you can select `Scala2.11` from `New`.
+From there you can select `Scala2.11` from `New` to create a new Scala notebook.
 
  
 ## Spark-Notebook
