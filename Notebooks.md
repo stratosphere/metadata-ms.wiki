@@ -8,19 +8,24 @@
 Jupyter is installed via `pip`. To install, run the following [commands][jupyter-install]:
 
     # May be required for underlying C code
-    sudo apt-get install build-essential python3-dev   
-    pip3 install jupyter
+    sudo apt-get install build-essential python-dev   
+    pip install jupyter
 
-This leaves you with a Python version, to get Scala you need to integrate [jupyter-scala][jupyter-scala].
 
-    curl -L -o jupyter-scala https://git.io/vzhRi && chmod +x jupyter-scala && ./jupyter-scala && rm -f jupyter-scala
+To include Spark, [Toree][toree] (currently Apache Incubator) needs to be installed.
 
-Call to start server on localhost:8888:
+    sudo pip install toree
+    sudo jupyter toree install
+
+Then the `kernel.json` needs to be adjusted in `/path/to/jupyter/kernels/toree` (e.g. `/usr/local/share/jupyter/kernels/toree`). Set `SPARK_HOME`, `SPARK_OPTS` etc. Quite a bit of config can be done here.
+
+Finally, call to start server on localhost:8888:
 
     jupyter notebook 
 
-From there you can select `Scala2.11` from `New` to create a new Scala notebook.
+From there you can select `Toree` from `New` to create a new Spark notebook. By default, this is a Scala notebook.
 
+**Opinion**: Straight forward to install for Python. Additional languages require some other kernels, making it a bit more complex. Using *Toree* for Spark seems fairly easy, further testing is required for better insight. Jupyter has the bigget user base by far, which is is big plus.  
  
 ## Spark-Notebook
 [Spark Notebook][spark-notebook] is a notebook developed for Spark. It's main usage is with Scala, other languages (Python, R, ...) are following.
@@ -30,16 +35,21 @@ The easiest way to install this notebook is to got to the [website][spark-notebo
     cd spark-notebook  # Required for relative conf paths in application
     bin/spark-notebook  # This starts the notebook on localhost:9000
     
-**Opinion**: This seems to be the easiest to install by far. It comes with out of the box Spark/Hadoop/Hive/Parquet/... support. It is well maintained and still in active development.
+All configuration is done in `spark-notebook/conf`
+**Opinion**: This seems to be the easiest to install. It comes with out of the box Spark/Hadoop/Hive/Parquet/... as well as Cluster support. It is well maintained and in active development. Spark-Notebook seems to be the best fit for this use case, as it addresses our need excatly. (This however, could be a problem in the future if the need changes.)
 
 ## Zeppelin
 view running instance
+
+
+**Opinion**: ?
 
 
 
 
 [jupyter]: http://jupyter.org/
 [jupyter-install]: http://jupyter.readthedocs.org/en/latest/install.html#existing-python-new-jupyter
+[toree]: https://github.com/apache/incubator-toree
 [spark-notebook]: https://github.com/andypetrella/spark-notebook
 [spark-notebook-download]: http://spark-notebook.io/
 [jupyter-scala]: https://github.com/alexarchambault/jupyter-scala
