@@ -1,4 +1,4 @@
-# Welcome to the Metadata Management System wiki!
+Welcome to the Metadata Management System wiki!
 
 ### Investigation
 
