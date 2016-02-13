@@ -56,3 +56,13 @@ The type of visualization to use depends on the facet of the data to be represen
   * *Tree chart:* requires an order of the items
 
 ### Supposed queries
+
+* Show the arity distribution of a certain type of integrity constraint.
+* Show the distribution of a certain type of integrity constraint among the tables.
+* Show some distribution of a combination of metadata (e.g., INDs + #distinct values of the IND columns).
+* Show the number of tuples and columns of each table.
+* Designate PKs from UCCs or FKs from INDs, respectively.
+* Run PageRank over the schema graph.
+* Cluster tables by schema similarity.
+* Look for association rules within a set of UCCs.
+* Train a classifier for FKs given some ground truth.
