@@ -10,6 +10,8 @@ The goal of the metadata query API is to let users analyze and interactively exp
 
 ### Facets
 
+A facet basically describes on how to interpret metadata elements. We need to support multiple different facets to serve a wide range of metadata exploration operations.
+
 * **Bag of elements.** We are faced with a bag of uniform elements without any specific order. In contrast to the relational model, these elements are not tuples but arbitrarily structured objects. However, recursive data structures are in general not considered, as well as collection-like data types. This facet is particularly amenable to the basic operations, clustering, and classification/regression.
 * **Transactions.** As the bag of elements, however, the elements themselves are bags of *items*. This is a natural interpretation of many integrity constraints, such as UCCs, INDs, and FDs. Typical operators for this facet are basic operations, clustering, and association rule mining.
 * **Graph.** Integrity constraints typically express relationships between columns of a dataset. Graphs are thus an eligible representation for various kinds of metadata. A palpable example for such a graph is given by interpreting tables as vertices and foreign key relationships among them as edges.
@@ -37,5 +39,20 @@ Other taxonomies might ensue as consequence of operations. For instance, a hiera
   * *PK/FK classification*
   * *Constraint proposal*
   * *Outlier detection:* might also be realized using the above operations
+
+### Visualizations
+
+The type of visualization to use depends on the facet of the data to be represented.
+
+* Bag of elements
+  * *Table:* could support, sortation, filtering, pagination
+  * *Charts:* column/bar chart, scatter/bubble chart, heat map, line plot, area chart, pie chart,  ...
+* Graph
+  * *Graph:* plain graph
+  * *Table:* list the graph adjacencies
+  * *Charts:* heat map of the adjacency matrix
+* Transactions
+  * *Sunburst chart:* requires an order of the items
+  * *Tree chart:* requires an order of the items
 
 ### Supposed queries
