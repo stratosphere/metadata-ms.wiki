@@ -5,10 +5,16 @@ This page collects input that guides the design of the API to query and analyze 
 The goal of the metadata query API is to let users analyze and interactively explore the metadata stored in a metadata store. In particular, we want to attain the following goals:
 
 * **Ease of use.** The API should be rather high-level and offer a rich set of operations. In particular, it should hide data modeling details of the underlying persistence layer, be it SQLite or Cassandra.
-* **Polyglot data modeling.** Different types of metadata adhere to different data models beyond the relational model and some types of metadata even have multiple interpretations. For instance, UCCs and INDs can basically be modeled as a set of sets. However, INDs can moreover be interpreted as (hyper-)graph. We want to accommodate as much data models as possible to support a wide set of analytical operations. Besides that, it should be possible to mix the different data models to compose complex, rich analytics.
+* **Multi-facet queries.** Different types of metadata adhere to different data models beyond the relational model and some types of metadata even have multiple interpretations. For instance, UCCs and INDs can basically be modeled as a set of sets. However, INDs can moreover be interpreted as (hyper-)graph. We want to accommodate as much data models as possible to support a wide set of analytical operations. Besides that, it should be possible to mix the different data models to compose complex, rich analytics.
 * **Extensibility.** Although, we plan to offer a rich set of operations, the API should be extensible by custom operators. This is of high importance, as new use cases might entail highly specialized operators.
 
-### Data models
+### Facets
+
+* **Bag of elements.** We are faced with a bag of uniform elements without any specific order. In contrast to the relational model, these elements are not tuples but arbitrarily structured objects. However, recursive data structures are in general not considered, as well as collection-like data types. This facet is particularly amenable to the basic operations, clustering, and classification/regression.
+* **Transactions.** As the bag of elements, however, the elements themselves are bags of *items*. This is a natural interpretation of many integrity constraints, such as UCCs, INDs, and FDs. Typical operators for this facet are basic operations, clustering, and association rule mining.
+* **Graph.** Integrity constraints typically express relationships between columns of a dataset. Graphs are thus an eligible representation for various kinds of metadata. A palpable example for such a graph is given by interpreting tables as vertices and foreign key relationships among them as edges.
+
+Other taxonomies might ensue as consequence of operations. For instance, a hierarchical clustering operation might produce something like a taxonomy.
 
 ### Operations
 
@@ -29,5 +35,7 @@ The goal of the metadata query API is to let users analyze and interactively exp
   * *Classification/regression:* supervised learners/classifiers, such as SVMs, kNN, and logistic regression
 * Specialized
   * *PK/FK classification*
+  * *Constraint proposal*
+  * *Outlier detection:* might also be realized using the above operations
 
 ### Supposed queries
