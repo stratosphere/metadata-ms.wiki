@@ -8,6 +8,12 @@ The goal of the metadata query API is to let users analyze and interactively exp
 * **Multi-facet queries.** Different types of metadata adhere to different data models beyond the relational model and some types of metadata even have multiple interpretations. For instance, UCCs and INDs can basically be modeled as a set of sets. However, INDs can moreover be interpreted as (hyper-)graph. We want to accommodate as much data models as possible to support a wide set of analytical operations. Besides that, it should be possible to mix the different data models to compose complex, rich analytics.
 * **Extensibility.** Although, we plan to offer a rich set of operations, the API should be extensible by custom operators. This is of high importance, as new use cases might entail highly specialized operators.
 
+### Overview
+
+A metadata query in the MDMS could be expressed as a data flow plan. These plans do not only consist of an (extensible) set of operators but also of *facet casts*. These dictate how the data is to be interpreted by the following operator and there can be different facets in different stages of the query. Following this procedure, an amount of input metadata is transformed into a query result. This query result can either be stored for further use or visualized to the user using an appropriate visualization method for the result's facet.
+
+![Multi-facet query processing in the MDMS](https://github.com/stratosphere/metadata-ms/wiki/img/mdms-query-plan.png)
+
 ### Facets
 
 A facet basically describes on how to interpret metadata elements. We need to support multiple different facets to serve a wide range of metadata exploration operations.
